@@ -1,35 +1,17 @@
 import { Card } from "../ui/Card";
 import { AlertTriangle, TrendingUp, Package, DollarSign } from "lucide-react";
+import {
+  excess,
+  forecastRisk,
+  profitability,
+  stockouts,
+} from "../../data/dashboardProducts";
 
 const top5Data = {
-  stockouts: [
-    { sku: "Polo Klassik Ko'k M", days: 14, trend: -20 },
-    { sku: "T-Shirt Basic Oq L", days: 18, trend: -15 },
-    { sku: "Hoodie Bolalar Qora S", days: 21, trend: -10 },
-    { sku: "Ko'ylak Kanvas Oq M", days: 25, trend: -8 },
-    { sku: "Trener Sport Ko'k L", days: 28, trend: -5 },
-  ],
-  excess: [
-    { sku: "Shapka Qish Qizil", days: 180, trend: +15 },
-    { sku: "Sharif Klassik", days: 145, trend: +12 },
-    { sku: "Qo'lqopTeri", days: 120, trend: +8 },
-    { sku: "Belt Charm", days: 98, trend: +5 },
-    { sku: "Sumka Kichik", days: 87, trend: +3 },
-  ],
-  forecastRisk: [
-    { sku: "Polo Klassik Ko'k M", risk: 87, reason: "Talab o'zgaruvchan" },
-    { sku: "T-Shirt Basic Oq L", risk: 76, reason: "Mavsum o'tmoqda" },
-    { sku: "Hoodie Sport", risk: 65, reason: "Yangi raqib" },
-    { sku: "Ko'ylak Charm", risk: 54, reason: "Narx bosimi" },
-    { sku: "Trener Klassik", risk: 43, reason: "Xom ashyo risk" },
-  ],
-  profitability: [
-    { sku: "Polo Klassik Ko'k M", margin: 38, revenue: 48500000 },
-    { sku: "Hoodie Bolalar Qora S", margin: 35, revenue: 42300000 },
-    { sku: "T-Shirt Basic Oq L", margin: 32, revenue: 51200000 },
-    { sku: "Ko'ylak Kanvas Oq M", margin: 30, revenue: 38700000 },
-    { sku: "Trener Sport Ko'k L", margin: 28, revenue: 33900000 },
-  ],
+  stockouts,
+  excess,
+  forecastRisk,
+  profitability,
 };
 
 export function Top5Grid() {
