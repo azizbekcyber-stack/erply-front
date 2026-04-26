@@ -1,0 +1,156 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Erply Brand Colors */
+  --erply-navy-950: #050B1A;
+  --erply-navy-900: #0B1F3A;
+  --erply-navy-700: #1E3A5F;
+  --erply-navy-500: #3B5B83;
+  --erply-blue-700: #1E40AF;
+  --erply-blue-600: #2563EB;
+  --erply-blue-500: #3B82F6;
+  --erply-blue-100: #DBEAFE;
+  --erply-cyan-500: #06B6D4;
+  --erply-cream-50: #FAF9F7;
+  --erply-cream-100: #F4F2EE;
+
+  /* Semantic Colors */
+  --success-600: #059669;
+  --success-100: #D1FAE5;
+  --danger-600: #DC2626;
+  --danger-100: #FEE2E2;
+  --warning-600: #D97706;
+  --warning-100: #FEF3C7;
+  --info-600: #2563EB;
+  --info-100: #DBEAFE;
+  --ai-purple-600: #7C3AED;
+  --ai-purple-100: #EDE9FE;
+  --ai-purple-50: #F5F3FF;
+
+  /* Text Colors */
+  --text-primary: #0B1F3A;
+  --text-secondary: #475569;
+  --text-tertiary: #94A3B8;
+
+  /* Border Colors */
+  --border-default: #E2E8F0;
+  --border-strong: #94A3B8;
+
+  /* Base Theme */
+  --background: #FAF9F7;
+  --foreground: #0B1F3A;
+  --card: #FFFFFF;
+  --card-foreground: #0B1F3A;
+
+  /* Primary (Brand Blue) */
+  --primary: #2563EB;
+  --primary-foreground: #FFFFFF;
+
+  /* Shadows (navy-tinted) */
+  --shadow-color: rgba(11, 31, 58, 0.08);
+  --shadow-sm: 0 1px 2px 0 var(--shadow-color);
+  --shadow-md: 0 4px 6px -1px var(--shadow-color), 0 2px 4px -2px var(--shadow-color);
+  --shadow-lg: 0 10px 15px -3px var(--shadow-color), 0 4px 6px -4px var(--shadow-color);
+  --shadow-xl: 0 20px 25px -5px var(--shadow-color), 0 8px 10px -6px var(--shadow-color);
+  --shadow-2xl: 0 25px 50px -12px var(--shadow-color);
+
+  /* Radius */
+  --radius-button: 10px;
+  --radius-card: 14px;
+  --radius-modal: 20px;
+  --radius-badge: 6px;
+
+  /* Z-index */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+  --z-tooltip: 60;
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+}
+
+.dark {
+  --background: #050B1A;
+  --foreground: #FAF9F7;
+  --card: #0B1F3A;
+  --card-foreground: #FAF9F7;
+  --shadow-color: rgba(255, 255, 255, 0.05);
+}
+
+@theme inline {
+  /* Erply Colors */
+  --color-navy-950: var(--erply-navy-950);
+  --color-navy-900: var(--erply-navy-900);
+  --color-navy-700: var(--erply-navy-700);
+  --color-navy-500: var(--erply-navy-500);
+  --color-blue-700: var(--erply-blue-700);
+  --color-blue-600: var(--erply-blue-600);
+  --color-blue-500: var(--erply-blue-500);
+  --color-blue-100: var(--erply-blue-100);
+  --color-cyan-500: var(--erply-cyan-500);
+  --color-cream-50: var(--erply-cream-50);
+  --color-cream-100: var(--erply-cream-100);
+
+  --color-success-600: var(--success-600);
+  --color-success-100: var(--success-100);
+  --color-danger-600: var(--danger-600);
+  --color-danger-100: var(--danger-100);
+  --color-warning-600: var(--warning-600);
+  --color-warning-100: var(--warning-100);
+  --color-info-600: var(--info-600);
+  --color-info-100: var(--info-100);
+  --color-ai-purple-600: var(--ai-purple-600);
+  --color-ai-purple-100: var(--ai-purple-100);
+  --color-ai-purple-50: var(--ai-purple-50);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+
+  --color-border: var(--border-default);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+@layer base {
+  * {
+    @apply border-border-default;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-feature-settings: 'tnum' 1;
+  }
+}
