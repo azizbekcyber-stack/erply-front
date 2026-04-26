@@ -30,6 +30,7 @@ import { ExpenseDetailPage } from "./pages/expenses/ExpenseDetailPage";
 import { ExpenseEditPage } from "./pages/expenses/ExpenseEditPage";
 import { ExpenseImportPage } from "./pages/expenses/ExpenseImportPage";
 import { ExpenseReportPage } from "./pages/expenses/ExpenseReportPage";
+import { CostCalculatorPage } from "./pages/cost-calculator/CostCalculatorPage";
 
 export default function App() {
   return (
@@ -72,6 +73,7 @@ export default function App() {
                   <Route path="expenses/report" element={<ExpenseReportPage />} />
                   <Route path="expenses/:id" element={<ExpenseDetailPage />} />
                   <Route path="expenses/:id/edit" element={<ExpenseEditPage />} />
+                  <Route path="cost-calculator" element={<CostCalculatorPage />} />
                   <Route path="integrations" element={<IntegrationsPage />} />
                   <Route path="settings/*" element={<SettingsPage />} />
                 </Route>

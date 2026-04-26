@@ -21,6 +21,7 @@ import {
   LogOut,
   Check,
   Factory,
+  Calculator,
 } from "lucide-react";
 import { cn } from "../../../lib/utils";
 
@@ -30,14 +31,13 @@ const navigationSections = [
     title: { uz: "ASOSIY", ru: "ОСНОВНОЕ", en: "MAIN" },
     items: [
       { path: "/app/brain", icon: Brain, label: "nav.brain", hasNotification: false },
-      { path: "/app/reports", icon: BarChart3, label: "nav.reports", hasNotification: false },
       { path: "/app/opportunities", icon: Target, label: "nav.opportunities", hasNotification: true },
       { path: "/app/forecast", icon: TrendingUp, label: "nav.forecast", hasNotification: false },
       { path: "/app/inventory", icon: Package, label: "nav.inventory", hasNotification: false },
-      { path: "/app/production", icon: Scissors, label: "nav.production", hasNotification: false },
       { path: "/app/orders", icon: ShoppingCart, label: "nav.orders", hasNotification: false },
       { path: "/app/expenses", icon: DollarSign, label: "nav.expenses", hasNotification: false },
-      { path: "/app/quality", icon: Search, label: "nav.quality", hasNotification: false },
+      { path: "/app/cost-calculator", icon: Calculator, label: "nav.costCalculator", hasNotification: false },
+      
     ],
   },
   {
