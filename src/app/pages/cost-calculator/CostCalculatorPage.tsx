@@ -1,6 +1,6 @@
 import { useMemo, useReducer } from "react";
 import { toast } from "sonner";
-import { Calculator, RotateCcw } from "lucide-react";
+import { Calculator, RotateCcw, Sparkles } from "lucide-react";
 import { Card } from "../../components/ui/Card";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
@@ -10,6 +10,7 @@ import { MaterialList } from "./MaterialList";
 import { CostList } from "./CostList";
 import { LaborForm } from "./LaborForm";
 import { SummaryPanel } from "./SummaryPanel";
+import { CostAnalyzerDrawer } from "./CostAnalyzerDrawer";
 import { calcTotals, safeNumber } from "./costCalculator";
 import {
   costReducer,
@@ -24,6 +25,7 @@ export function CostCalculatorPage() {
 
   const totals = useMemo(() => calcTotals(product), [product]);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [analyzerOpen, setAnalyzerOpen] = useState(false);
 
   const handleReset = () => {
     dispatch({ type: "RESET" });
@@ -67,9 +69,14 @@ export function CostCalculatorPage() {
             </p>
           </div>
         </div>
-        <Button variant="ghost" onClick={() => setConfirmReset(true)}>
-          <RotateCcw className="w-4 h-4" /> Tozalash
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="purple" onClick={() => setAnalyzerOpen(true)}>
+            <Sparkles className="w-4 h-4" /> AI Tahlil
+          </Button>
+          <Button variant="ghost" onClick={() => setConfirmReset(true)}>
+            <RotateCcw className="w-4 h-4" /> Tozalash
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6 items-start">
@@ -161,6 +168,12 @@ export function CostCalculatorPage() {
         confirmLabel="Tozalash"
         loading={false}
         onConfirm={handleReset}
+      />
+
+      <CostAnalyzerDrawer
+        open={analyzerOpen}
+        onClose={() => setAnalyzerOpen(false)}
+        context={{ product, totals }}
       />
     </div>
   );
